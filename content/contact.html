@@ -11,21 +11,41 @@
     <div class="cyre-grid cyre-grid--2">
       <div>
         <h2>Send Us a Message</h2>
-        <!-- Replace with the Divi Contact Form module. Field list + labels: -->
+
         <!--
-          Your Name (required)
-          Email Address (required)
-          Phone Number
-          Business Name
-          How can we help? (required text area)
-          Submit: "Send Message"
-          Success: "Thank you — we'll be in touch shortly."
+          DIVI CONTACT FORM.
+          Paste the shortcode below into a Code module, or rebuild using Divi's
+          Contact Form module with these exact fields:
+
+            - Your Name           (required, field_id: name)
+            - Email Address       (required, field_id: email, type: email)
+            - Phone Number        (field_id: phone)
+            - Business Name       (field_id: business)
+            - How can we help?    (required, field_id: message, type: text area)
+
           Recipient: matthew.sweeney@cyrepartners.com.au
+          Button text: "Send Message"
+          Success: "Thank you — we'll be in touch shortly."
+
+          Shortcode (replace email_id when pasted — Divi regenerates it):
         -->
+        [et_pb_contact_form
+            email="matthew.sweeney@cyrepartners.com.au"
+            title=""
+            button_text="Send Message"
+            success_message="Thank you — we'll be in touch shortly."
+            _builder_version="4.27.0"]
+            [et_pb_contact_field field_title="Your Name" field_id="name" fullwidth_field="off"][/et_pb_contact_field]
+            [et_pb_contact_field field_title="Email Address" field_type="email" field_id="email" fullwidth_field="off"][/et_pb_contact_field]
+            [et_pb_contact_field field_title="Phone Number" field_type="input" field_id="phone" required_mark="off" fullwidth_field="off"][/et_pb_contact_field]
+            [et_pb_contact_field field_title="Business Name" field_type="input" field_id="business" required_mark="off" fullwidth_field="off"][/et_pb_contact_field]
+            [et_pb_contact_field field_title="How can we help?" field_type="text" field_id="message" fullwidth_field="on"][/et_pb_contact_field]
+        [/et_pb_contact_form]
       </div>
+
       <aside>
         <h2>Based in Tamworth NSW</h2>
-        <address style="font-style: normal">
+        <address style="font-style: normal; line-height: 1.7">
           Suite 143, The Store<br>
           Dpartmnt Building<br>
           315 Peel Street<br>
@@ -33,7 +53,11 @@
           Australia
         </address>
         <p style="margin-top: var(--cyre-space-3)">
-          <a href="mailto:matthew.sweeney@cyrepartners.com.au">matthew.sweeney@cyrepartners.com.au</a><br>
+          <strong>Email</strong><br>
+          <a href="mailto:matthew.sweeney@cyrepartners.com.au">matthew.sweeney@cyrepartners.com.au</a>
+        </p>
+        <p>
+          <strong>Phone</strong><br>
           <a href="tel:+61267665577">02 6766 5577</a>
         </p>
       </aside>

@@ -1,0 +1,111 @@
+/* Cyre Partners — accessibility layer.
+   Skip link, consistent focus rings, reduced-motion globals, high-contrast
+   selection colour. Keep this stylesheet loaded last so a11y concerns
+   beat any Divi module-level :focus overrides. */
+
+/* ---------- Skip link ---------- */
+
+.cyre-skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--cyre-burgundy);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 var(--cyre-radius) 0;
+    transform: translateY(-120%);
+    transition: transform var(--cyre-duration) var(--cyre-ease);
+    z-index: 100000;
+}
+
+.cyre-skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--cyre-gold);
+    outline-offset: -3px;
+    color: #fff;
+}
+
+/* ---------- Focus rings ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+.et_pb_button:focus-visible,
+.cyre-btn:focus-visible {
+    outline: 3px solid var(--cyre-gold);
+    outline-offset: 2px;
+    border-radius: var(--cyre-radius);
+}
+
+/* Kill Divi's default outline-none sprawl on links where we've set our own. */
+a:focus-visible { text-decoration-thickness: 2px; }
+
+/* ---------- Selection ---------- */
+
+::selection {
+    background: var(--cyre-navy);
+    color: #fff;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Screen-reader-only ---------- */
+
+.cyre-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+    .cyre-hero,
+    #main-header,
+    #main-footer,
+    .et_pb_button,
+    .cyre-btn {
+        background: none !important;
+        color: #000 !important;
+        box-shadow: none !important;
+    }
+
+    .cyre-hero__backdrop,
+    .cyre-hero--lead::before { display: none !important; }
+
+    body {
+        font-size: 11pt;
+        color: #000;
+        background: #fff;
+    }
+
+    a::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.85em;
+        color: #555;
+    }
+}

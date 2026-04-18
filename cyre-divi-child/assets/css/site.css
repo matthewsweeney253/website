@@ -1,0 +1,130 @@
+/* Cyre Partners — site chrome.
+   Header, primary nav, and footer. Works with Divi's default markup — we
+   target Divi's generated classes and layer brand styling on top rather than
+   replacing the templates. */
+
+/* ---------- Header ---------- */
+
+#main-header,
+.et-l--header .et_pb_section {
+    background: #fff;
+    box-shadow: 0 1px 0 var(--cyre-line);
+    transition: box-shadow var(--cyre-duration) var(--cyre-ease);
+}
+
+body.et-fixed-header #main-header {
+    box-shadow: var(--cyre-shadow-sm);
+}
+
+#logo {
+    max-height: 44px;
+    width: auto;
+}
+
+/* ---------- Primary navigation ---------- */
+
+#top-menu,
+.et_pb_menu__menu > nav > ul {
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+#top-menu li a,
+.et_pb_menu__menu > nav > ul > li > a {
+    color: var(--cyre-ink) !important;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--cyre-duration) var(--cyre-ease),
+                border-color var(--cyre-duration) var(--cyre-ease);
+}
+
+#top-menu li a:hover,
+#top-menu li.current-menu-item > a,
+.et_pb_menu__menu > nav > ul > li > a:hover {
+    color: var(--cyre-burgundy) !important;
+    border-bottom-color: var(--cyre-burgundy);
+    opacity: 1;
+}
+
+/* Sub-menu dropdowns */
+#top-menu li ul.sub-menu {
+    border-top-color: var(--cyre-burgundy);
+    box-shadow: var(--cyre-shadow-md);
+    border-radius: 0 0 var(--cyre-radius) var(--cyre-radius);
+    padding: var(--cyre-space-1) 0;
+}
+
+#top-menu li ul.sub-menu li a {
+    padding: 0.5rem 1.25rem !important;
+    border-bottom: 0;
+}
+
+/* CTA-styled menu item — add class "menu-cta" to the WP menu item */
+#top-menu li.menu-cta > a {
+    color: #fff !important;
+    background: var(--cyre-burgundy);
+    border-radius: var(--cyre-radius);
+    padding: 0.55rem 1.1rem !important;
+    border-bottom: 0;
+}
+
+#top-menu li.menu-cta > a:hover {
+    background: var(--cyre-burgundy-dark);
+}
+
+/* ---------- Footer ---------- */
+
+#main-footer {
+    background: var(--cyre-navy);
+    color: #e6ecf5;
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+}
+
+#main-footer a { color: #fff; }
+#main-footer a:hover { color: var(--cyre-gold); }
+
+#main-footer h1,
+#main-footer h2,
+#main-footer h3,
+#main-footer h4,
+#main-footer .widgettitle {
+    color: #fff;
+    font-family: var(--cyre-font-heading);
+    font-size: var(--cyre-fs-md);
+    margin-bottom: var(--cyre-space-2);
+    letter-spacing: 0.02em;
+}
+
+#footer-bottom {
+    background: var(--cyre-navy-dark);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#footer-info { font-size: var(--cyre-fs-xs); }
+
+/* ---------- Mobile menu ---------- */
+
+.mobile_menu_bar::before {
+    color: var(--cyre-navy);
+}
+
+.et_mobile_menu {
+    border-top: 3px solid var(--cyre-burgundy);
+    box-shadow: var(--cyre-shadow-md);
+}
+
+.et_mobile_menu li a {
+    color: var(--cyre-ink) !important;
+    font-family: var(--cyre-font-ui);
+    padding: 0.85rem 5%;
+    border-bottom: 1px solid var(--cyre-line);
+}
+
+.et_mobile_menu li a:hover {
+    color: var(--cyre-burgundy) !important;
+    background: var(--cyre-cream);
+    opacity: 1;
+}
