@@ -1,0 +1,19 @@
+.DS_Store
+Thumbs.db
+*.zip
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Local WP artefacts that might land in this folder
+wp-config.php
+wp-config-local.php
+*.sql
+*.sql.gz
+uploads/
+
+# Build artefacts
+node_modules/
+dist/

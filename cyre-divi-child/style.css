@@ -1,0 +1,13 @@
+/*
+Theme Name:   Cyre Partners
+Theme URI:    https://cyrepartners.com.au
+Description:  Cyre Partners child theme for Divi. Clean, tokenised styles that replace the ad-hoc inline/custom CSS that conflicted with Divi's own cascade.
+Author:       Cyre Partners
+Author URI:   https://cyrepartners.com.au
+Template:     Divi
+Version:      1.0.0
+Text Domain:  cyre
+*/
+
+/* Source of truth: assets/css/*.css — enqueued in functions.php. */
+/* This file exists only so WordPress recognises the child theme. */

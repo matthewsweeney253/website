@@ -1,0 +1,142 @@
+/* Cyre Partners — animated logo + hero tagline.
+   Pure CSS stroke-draw for the SVG logo. No JS, no extra dependencies.
+   The tagline staggers in beneath the mark. */
+
+.cyre-logo {
+    display: block;
+    width: clamp(180px, 28vw, 260px);
+    height: auto;
+    color: var(--cyre-navy);
+    margin-bottom: var(--cyre-space-3);
+}
+
+/* Stroke-draw animation. dasharray values are intentionally long so any
+   final SVG path can use the same class without reauthoring. */
+.cyre-logo-anim path {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: cyre-logo-draw 1800ms var(--cyre-ease) forwards;
+}
+
+.cyre-logo-anim .cyre-logo__mark { animation-delay: 120ms; }
+.cyre-logo-anim .cyre-logo__word { animation-delay: 700ms; }
+
+@keyframes cyre-logo-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* After draw completes, the logo fills to solid navy via an overlay keyframe
+   triggered by animation-fill-mode. */
+.cyre-logo-anim path {
+    animation:
+        cyre-logo-draw 1800ms var(--cyre-ease) forwards,
+        cyre-logo-fill 600ms var(--cyre-ease) 1900ms forwards;
+}
+
+@keyframes cyre-logo-fill {
+    to {
+        fill: currentColor;
+        stroke-width: 0.6;
+    }
+}
+
+/* Respect reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    .cyre-logo-anim path {
+        animation: none;
+        stroke-dashoffset: 0;
+        fill: currentColor;
+    }
+}
+
+/* ---------- Tagline ---------- */
+
+.cyre-tagline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-family: var(--cyre-font-ui);
+    font-weight: 600;
+    font-size: clamp(var(--cyre-fs-sm), 2vw, var(--cyre-fs-md));
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyre-burgundy);
+    margin: 0 0 var(--cyre-space-3);
+}
+
+.cyre-tagline span {
+    position: relative;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: cyre-tag-in 600ms var(--cyre-ease) forwards;
+}
+
+.cyre-tagline span:nth-child(1) { animation-delay: 1100ms; }
+.cyre-tagline span:nth-child(2) { animation-delay: 1300ms; }
+.cyre-tagline span:nth-child(3) { animation-delay: 1500ms; }
+
+.cyre-tagline span + span::before {
+    content: '';
+    position: absolute;
+    left: -0.9rem;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    background: var(--cyre-gold);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+@keyframes cyre-tag-in {
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyre-tagline span { opacity: 1; transform: none; animation: none; }
+}
+
+/* ---------- Hero backdrop (road + cityscape) ---------- */
+
+.cyre-hero--lead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(520px, 70vh, 720px);
+    display: flex;
+    align-items: center;
+}
+
+.cyre-hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.cyre-hero__backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+}
+
+/* Tint the backdrop so the type stays readable over the photography. */
+.cyre-hero--lead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg,
+            rgba(250, 247, 242, 0.92) 0%,
+            rgba(250, 247, 242, 0.78) 35%,
+            rgba(250, 247, 242, 0.55) 75%,
+            rgba(250, 247, 242, 0.0) 100%);
+}
+
+.cyre-hero__inner {
+    position: relative;
+    z-index: 1;
+}
+
+/* On the lead hero, let the tagline/h1/lede stack tighter. */
+.cyre-hero--lead .cyre-hero__lede { max-width: 56ch; }

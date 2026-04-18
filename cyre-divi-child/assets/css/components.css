@@ -1,0 +1,190 @@
+/* Cyre Partners — components.
+   Button + card styles that override Divi's defaults once, rather than the
+   per-module inline overrides the old build relied on. */
+
+/* ---------- Buttons ---------- */
+
+.cyre-btn,
+.et_pb_button.cyre-btn,
+.cyre-page--contact-us .et_pb_contact_submit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cyre-space-1);
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 1.6rem;
+    border-radius: var(--cyre-radius);
+    border: 0;
+    cursor: pointer;
+    background: var(--cyre-burgundy);
+    color: #fff !important; /* beats Divi's link colour inheritance only */
+    transition: background var(--cyre-duration) var(--cyre-ease),
+                transform var(--cyre-duration) var(--cyre-ease);
+}
+
+.cyre-btn:hover,
+.et_pb_button.cyre-btn:hover,
+.cyre-page--contact-us .et_pb_contact_submit:hover {
+    background: var(--cyre-burgundy-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.cyre-btn--ghost {
+    background: transparent;
+    color: var(--cyre-navy) !important;
+    border: 1px solid var(--cyre-navy);
+}
+
+.cyre-btn--ghost:hover {
+    background: var(--cyre-navy);
+    color: #fff !important;
+}
+
+/* Kill Divi's default arrow animation where we don't want it. */
+.cyre-btn.et_pb_button::after { display: none; }
+
+/* ---------- Cards ---------- */
+
+.cyre-card {
+    background: var(--cyre-surface);
+    border: 1px solid var(--cyre-line);
+    border-radius: var(--cyre-radius-lg);
+    padding: var(--cyre-space-4);
+    box-shadow: var(--cyre-shadow-sm);
+    transition: box-shadow var(--cyre-duration) var(--cyre-ease),
+                transform var(--cyre-duration) var(--cyre-ease);
+}
+
+.cyre-card:hover {
+    box-shadow: var(--cyre-shadow-md);
+    transform: translateY(-2px);
+}
+
+.cyre-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--cyre-space-2);
+}
+
+.cyre-card__meta {
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyre-burgundy);
+    margin-bottom: var(--cyre-space-1);
+}
+
+/* Service tier cards use a left-border accent to signal a ladder. */
+.cyre-tier {
+    border-left: 4px solid var(--cyre-burgundy);
+}
+
+/* ---------- Forms ---------- */
+
+.cyre-page--contact-us .et_pb_contact_field input,
+.cyre-page--contact-us .et_pb_contact_field textarea,
+.cyre-page--contact-us .et_pb_contact_field select {
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+    border: 1px solid var(--cyre-line);
+    border-radius: var(--cyre-radius);
+    padding: 0.75rem 1rem;
+    background: #fff;
+    transition: border-color var(--cyre-duration) var(--cyre-ease),
+                box-shadow var(--cyre-duration) var(--cyre-ease);
+}
+
+.cyre-page--contact-us .et_pb_contact_field input:focus,
+.cyre-page--contact-us .et_pb_contact_field textarea:focus,
+.cyre-page--contact-us .et_pb_contact_field select:focus {
+    border-color: var(--cyre-navy);
+    box-shadow: 0 0 0 3px rgba(26, 60, 110, 0.15);
+    outline: none;
+}
+
+/* ---------- Hero ---------- */
+
+.cyre-hero {
+    padding-block: clamp(var(--cyre-space-6), 10vw, var(--cyre-space-7));
+    background: linear-gradient(180deg, var(--cyre-cream) 0%, var(--cyre-surface) 100%);
+}
+
+.cyre-hero h1 {
+    font-size: clamp(2.25rem, 5vw, var(--cyre-fs-3xl));
+    margin-bottom: var(--cyre-space-3);
+}
+
+.cyre-hero__lede {
+    font-size: var(--cyre-fs-md);
+    max-width: 60ch;
+    color: var(--cyre-text);
+    margin-bottom: var(--cyre-space-4);
+}
+
+/* ---------- FAQ ---------- */
+
+.cyre-faq-item {
+    border-bottom: 1px solid var(--cyre-line);
+    padding-block: var(--cyre-space-3);
+}
+
+.cyre-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--cyre-font-heading);
+    font-size: var(--cyre-fs-md);
+    color: var(--cyre-navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--cyre-space-2);
+}
+
+.cyre-faq-item summary::-webkit-details-marker { display: none; }
+
+.cyre-faq-item summary::after {
+    content: '+';
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-lg);
+    color: var(--cyre-burgundy);
+    transition: transform var(--cyre-duration) var(--cyre-ease);
+}
+
+.cyre-faq-item[open] summary::after { content: '–'; }
+
+.cyre-faq-item p {
+    margin-top: var(--cyre-space-2);
+    color: var(--cyre-text);
+}
+
+/* ---------- Testimonial ---------- */
+
+.cyre-testimonial {
+    max-width: 56rem;
+    margin-inline: auto;
+    text-align: center;
+    padding: var(--cyre-space-5) var(--cyre-space-3);
+}
+
+.cyre-testimonial p {
+    font-family: var(--cyre-font-heading);
+    font-size: var(--cyre-fs-lg);
+    line-height: 1.45;
+    color: var(--cyre-ink);
+    font-style: italic;
+}
+
+.cyre-testimonial cite {
+    display: block;
+    margin-top: var(--cyre-space-3);
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-sm);
+    color: var(--cyre-muted);
+    font-style: normal;
+    letter-spacing: 0.04em;
+}

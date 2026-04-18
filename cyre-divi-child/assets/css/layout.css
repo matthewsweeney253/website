@@ -1,0 +1,51 @@
+/* Cyre Partners — layout scaffolding.
+   Normalises the container widths Divi uses and adds a helper for
+   full-bleed sections with constrained inner content. */
+
+.cyre-container {
+    width: 100%;
+    max-width: var(--cyre-container);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.cyre-container--narrow {
+    max-width: var(--cyre-container-narrow);
+}
+
+.cyre-section {
+    padding-block: clamp(var(--cyre-space-5), 7vw, var(--cyre-space-7));
+}
+
+.cyre-section--tight  { padding-block: var(--cyre-space-5); }
+.cyre-section--cream  { background: var(--cyre-cream); }
+.cyre-section--navy   { background: var(--cyre-navy); color: #fff; }
+.cyre-section--navy h1,
+.cyre-section--navy h2,
+.cyre-section--navy h3,
+.cyre-section--navy h4 { color: #fff; }
+
+.cyre-grid {
+    display: grid;
+    gap: var(--cyre-space-4);
+}
+
+.cyre-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cyre-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cyre-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .cyre-grid--3,
+    .cyre-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .cyre-grid--2,
+    .cyre-grid--3,
+    .cyre-grid--4 { grid-template-columns: 1fr; }
+}
+
+/* Divi row width consistency — the old build had rows at 1080px, 1200px and
+   full width mixed together. Pin them to one token. */
+.et_pb_row { max-width: var(--cyre-container); }
+.et_pb_row.et_pb_row_fullwidth { max-width: none; }

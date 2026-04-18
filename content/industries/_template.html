@@ -1,0 +1,43 @@
+<!-- Industry page template.
+     Copy this file, swap {{INDUSTRY}} / copy / image, and the body class
+     cyre-industry--<slug> picks up the accent colour automatically. -->
+
+<section class="cyre-hero">
+  <div class="cyre-container cyre-industry__hero">
+    <div>
+      <p class="cyre-eyebrow">Industries · {{INDUSTRY}}</p>
+      <h1>{{INDUSTRY}} Advisory</h1>
+      <p class="cyre-hero__lede">{{HERO_SUBTITLE}}</p>
+      <a class="cyre-btn" href="/contact-us/">Let's talk about your business</a>
+    </div>
+    <div class="cyre-industry__hero-media">
+      <img src="{{HERO_IMAGE}}" alt="{{HERO_ALT}}" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="cyre-section cyre-industry__challenges">
+  <div class="cyre-container cyre-container--narrow">
+    <h2>The Challenges Facing Regional {{INDUSTRY}}</h2>
+    <p>{{CHALLENGES_BODY}}</p>
+  </div>
+</section>
+
+<section class="cyre-section">
+  <div class="cyre-container">
+    <h2>How We Help {{INDUSTRY}}</h2>
+    <div class="cyre-industry__services">
+      <!-- Four service cards — keep the tiers consistent with /services/ -->
+    </div>
+  </div>
+</section>
+
+<section class="cyre-section">
+  <div class="cyre-container cyre-container--narrow">
+    <div class="cyre-industry__case">
+      <p class="cyre-eyebrow">Case study</p>
+      <h3>{{CASE_TITLE}}</h3>
+      <p>{{CASE_BODY}}</p>
+    </div>
+  </div>
+</section>

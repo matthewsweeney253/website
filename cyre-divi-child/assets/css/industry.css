@@ -1,0 +1,67 @@
+/* Cyre Partners — industry pages.
+   Shared structure across the seven industry pages. Per-industry tints
+   come from body.cyre-industry--<slug> so Divi modules can stay identical. */
+
+.cyre-industry__hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--cyre-space-5);
+    align-items: center;
+    padding-block: var(--cyre-space-6);
+}
+
+@media (max-width: 900px) {
+    .cyre-industry__hero { grid-template-columns: 1fr; }
+}
+
+.cyre-industry__hero-media img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--cyre-radius-lg);
+    box-shadow: var(--cyre-shadow-md);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.cyre-industry__challenges {
+    background: var(--cyre-surface-alt);
+}
+
+.cyre-industry__services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--cyre-space-4);
+}
+
+@media (max-width: 768px) {
+    .cyre-industry__services { grid-template-columns: 1fr; }
+}
+
+.cyre-industry__case {
+    background: var(--cyre-navy);
+    color: #fff;
+    border-radius: var(--cyre-radius-lg);
+    padding: clamp(var(--cyre-space-4), 5vw, var(--cyre-space-6));
+}
+
+.cyre-industry__case h3 { color: #fff; }
+.cyre-industry__case .cyre-eyebrow { color: var(--cyre-gold); }
+
+/* Per-industry accent tokens. Change these here and the hero tint follows. */
+body.cyre-industry--agriculture           { --industry-accent: #4d7c0f; }
+body.cyre-industry--manufacturing         { --industry-accent: #475569; }
+body.cyre-industry--building-construction { --industry-accent: #a16207; }
+body.cyre-industry--professional-services { --industry-accent: #1e40af; }
+body.cyre-industry--real-estate-property  { --industry-accent: #0f766e; }
+body.cyre-industry--retail-hospitality    { --industry-accent: #be123c; }
+body.cyre-industry--transport-logistics   { --industry-accent: #c2410c; }
+
+body.cyre-industry .cyre-hero {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--industry-accent) 10%, var(--cyre-cream)) 0%,
+        var(--cyre-surface) 100%
+    );
+}
+
+body.cyre-industry h6.cyre-eyebrow { color: var(--industry-accent); }

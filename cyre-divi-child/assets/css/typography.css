@@ -1,0 +1,95 @@
+/* Cyre Partners — typography.
+   Scoped loosely so Divi's module typography still wins where explicitly set
+   in the builder; these are defaults for body copy and unstyled content. */
+
+body,
+.et_pb_text,
+.et_pb_post_content,
+.et_pb_blurb_description {
+    font-family: var(--cyre-font-body);
+    font-size: var(--cyre-fs-base);
+    line-height: 1.65;
+    color: var(--cyre-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+.et_pb_module_header,
+.et_pb_slide_title,
+.et_pb_fullwidth_header_container h1 {
+    font-family: var(--cyre-font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--cyre-navy);
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--cyre-fs-3xl); }
+h2 { font-size: var(--cyre-fs-2xl); }
+h3 { font-size: var(--cyre-fs-xl); }
+h4 { font-size: var(--cyre-fs-lg); }
+h5 { font-size: var(--cyre-fs-md); }
+h6 {
+    font-size: var(--cyre-fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyre-burgundy);
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: var(--cyre-fs-2xl); }
+    h2 { font-size: var(--cyre-fs-xl); }
+    h3 { font-size: var(--cyre-fs-lg); }
+}
+
+p { margin: 0 0 var(--cyre-space-2); }
+
+a {
+    color: var(--cyre-burgundy);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    transition: color var(--cyre-duration) var(--cyre-ease);
+}
+
+a:hover,
+a:focus {
+    color: var(--cyre-burgundy-dark);
+}
+
+.cyre-eyebrow {
+    display: inline-block;
+    font-family: var(--cyre-font-ui);
+    font-size: var(--cyre-fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--cyre-burgundy);
+    margin-bottom: var(--cyre-space-2);
+}
+
+.cyre-lede {
+    font-size: var(--cyre-fs-md);
+    line-height: 1.55;
+    color: var(--cyre-text);
+    max-width: 42ch;
+}
+
+blockquote {
+    border-left: 3px solid var(--cyre-burgundy);
+    margin: var(--cyre-space-4) 0;
+    padding: var(--cyre-space-2) var(--cyre-space-4);
+    font-size: var(--cyre-fs-md);
+    font-style: italic;
+    color: var(--cyre-ink);
+    background: var(--cyre-surface-alt);
+}
+
+blockquote cite {
+    display: block;
+    margin-top: var(--cyre-space-2);
+    font-style: normal;
+    font-size: var(--cyre-fs-sm);
+    color: var(--cyre-muted);
+}
