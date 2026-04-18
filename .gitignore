@@ -1,6 +1,5 @@
 .DS_Store
 Thumbs.db
-*.zip
 *.log
 
 # IDE
@@ -16,4 +15,3 @@ uploads/
 
 # Build artefacts
 node_modules/
-dist/
